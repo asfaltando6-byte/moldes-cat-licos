@@ -11,7 +11,7 @@
   let hideTimer;
   let transitionTimer;
   let offerInView = false;
-  const mobileScreen = window.matchMedia('(max-width: 600px)');
+  const mobileScreen = window.matchMedia('(max-width: 767px)');
   const offer = document.getElementById('oferta');
   if (offer && 'IntersectionObserver' in window) {
     new IntersectionObserver(entries => {
@@ -34,7 +34,8 @@
       return;
     }
     clearTimeout(transitionTimer);
-    name.textContent = customers[position];
+    const parts = customers[position].trim().split(/\s+/);
+    name.textContent = parts[0] + (parts.length > 1 ? ' ' + parts[parts.length - 1][0] + '.' : '');
     position = (position + 1) % customers.length;
     notice.hidden = false;
     requestAnimationFrame(() => {
@@ -58,3 +59,4 @@
   });
   if (!stopped) nextTimer = setTimeout(show, 9000);
 })();
+

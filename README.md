@@ -53,3 +53,10 @@ Edite `dist/styles.css`, `dist/app.js`, `dist/clientes.js`, `dist/notifications.
 O mockup usa AVIF responsivo com fallback WebP. As imagens de galeria e carrosséis usam AVIF quando suportado. A fonte Montserrat mantém os pesos de 400 a 800 e os caracteres latinos usados no português. Arquivos gerados em `dist/assets/optimized/` usam nomes com hash e cache longo; nunca substitua o conteúdo mantendo o nome antigo. Os originais e a licença da fonte permanecem no projeto.
 
 As otimizações reduzem transferências e solicitações que bloqueiam a primeira exibição. O connect rate também depende da conexão do visitante, do navegador e da mensuração; não há promessa de resultado de campanha.
+
+
+## Barra móvel e entrega
+
+A barra de compra aparece em telas de até 767 px depois que o botão da hero sai da tela e leva à escolha dos planos, a partir de R$ 9,90. Ela fica oculta enquanto a seção de ofertas, um modal ou o teclado estão em uso. As notificações ficam acima da barra; usam somente a lista de clientes fornecida pelo proprietário, com sobrenome abreviado e sem simular recência, cidades ou plano comprado. Não há integração com pedidos em tempo real.
+
+Os dois planos incluem o envio do acesso aos PDFs pelo WhatsApp e e-mail, conforme confirmado pelo proprietário. Essa informação aparece na hero, na oferta, em como receber e no FAQ. A entrega efetiva depende da configuração e execução na plataforma de pagamento.

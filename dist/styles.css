@@ -305,3 +305,18 @@ html:has(dialog[open]){overflow:hidden}
  .gallery-grid .sprite{background-image:image-set(url("assets/optimized/gallery-responsive-768.9bb1013b85.avif") 1x type("image/avif"),url("assets/optimized/gallery-responsive-1024.71e85ae39a.avif") 2x type("image/avif"),url("assets/optimized/gallery.16b02a0447.avif") 3x type("image/avif"),url("assets/pecas.webp") 3x type("image/webp"))}
  .bonus-sprite{background-image:image-set(url("assets/optimized/bonuses-responsive-480.39e26b83ca.avif") 1x type("image/avif"),url("assets/optimized/bonuses-responsive-768.46486e9398.avif") 2x type("image/avif"),url("assets/optimized/bonuses.9c9dbe0bca.avif") 3x type("image/avif"),url("assets/bonus-vendas.webp") 3x type("image/webp"))}
 }
+
+
+/* Lightweight conversion helpers: existing palette, no additional images or vendors. */
+.whatsapp-delivery{display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;max-width:100%;margin:18px auto 0;padding:10px 14px;border:1px solid #cbdccf;border-radius:10px;background:#eef4e9;color:var(--green);font-size:.875rem;line-height:1.5;text-align:left}
+.whatsapp-delivery svg{flex-shrink:0;color:#218344}.whatsapp-delivery strong{font-size:.9375rem}
+.mobile-purchase-bar{display:none}.mobile-purchase-bar[hidden]{display:none!important}
+@media(max-width:767px){
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.mobile-purchase-bar{position:fixed;inset:auto 0 0;z-index:45;display:block;padding:10px max(14px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left));border-top:1px solid #d5ddcf;background:#faf7f0;box-shadow:0 -5px 18px #173c3114}
+.mobile-purchase-bar .button{display:flex;gap:5px;flex-wrap:wrap;width:100%;min-height:48px;padding:10px 12px;border-radius:8px;font-size:.875rem;line-height:1.45;transform:none}
+.mobile-purchase-bar p{margin:5px 0 0;text-align:center;font-size:.75rem;line-height:1.4;color:var(--muted)}
+.purchase-notification{bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:40}
+.whatsapp-delivery{font-size:.8125rem;padding:10px 12px;gap:9px}
+}
+@media(max-width:359px){.mobile-purchase-bar .button{gap:0 4px;font-size:.8125rem}}

@@ -80,3 +80,38 @@ document.addEventListener('visibilitychange', () => {
 });
 pieceDialog.addEventListener('close', scheduleCarouselFrame);
 scheduleCarouselFrame();
+
+
+// Keep the mobile action available after the hero, without covering the offers.
+(() => {
+  const bar = document.getElementById('mobile-purchase-bar');
+  const heroAction = document.querySelector('.hero-plan-button');
+  const offer = document.getElementById('oferta');
+  if (!bar || !heroAction || !offer) return;
+  const mobile = window.matchMedia('(max-width: 767px)');
+  let queued = false;
+  function update() {
+    queued = false;
+    const viewport = window.visualViewport;
+    const height = viewport ? viewport.height : window.innerHeight;
+    const keyboardOpen = viewport && window.innerHeight - height > 180;
+    const offerRect = offer.getBoundingClientRect();
+    const offerVisible = offerRect.top < height && offerRect.bottom > 0;
+    bar.hidden = !mobile.matches || heroAction.getBoundingClientRect().bottom > 0 || offerVisible || Boolean(document.querySelector('dialog[open]')) || keyboardOpen;
+  }
+  function schedule() {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule, {passive:true});
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', schedule, {passive:true});
+    window.visualViewport.addEventListener('scroll', schedule, {passive:true});
+  }
+  document.addEventListener('visibilitychange', schedule);
+  document.querySelectorAll('dialog').forEach(dialog => {
+    new MutationObserver(schedule).observe(dialog, {attributes:true, attributeFilter:['open']});
+    dialog.addEventListener('close', schedule);
+  });
+  update();
+})();
