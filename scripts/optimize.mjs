@@ -13,13 +13,9 @@ else {
   if (!html.includes('<link rel="stylesheet" href="styles.css">')) throw new Error('Stylesheet marker missing');
   html = html.replace('<link rel="stylesheet" href="styles.css">', () => cssTag);
 }
-const pixel = await readFile(join(dist, 'meta-pixel.js'), 'utf8');
-const pixelTag = `<script id="meta-pixel-inline">${pixel}</script>`;
-if (/<script id="meta-pixel-inline">[\s\S]*?<\/script>/.test(html)) html = html.replace(/<script id="meta-pixel-inline">[\s\S]*?<\/script>/, () => pixelTag);
-else {
-  if (!html.includes('<script src="meta-pixel.js" defer></script>')) throw new Error('Pixel marker missing');
-  html = html.replace('<script src="meta-pixel.js" defer></script>', () => pixelTag);
-}
+// Deuroi is the only tracking integration. Do not restore legacy pixels.
+const trackingTag = '<script async src="https://deuroi.com.br/utm/pxesehb9skz6eem7f8ya4jve.js"></script>';
+if (!html.includes(trackingTag)) html = html.replace('</head>', trackingTag + '\n</head>');
 const parts = await Promise.all(['clientes.js', 'app.js', 'notifications.js'].map(file => readFile(join(dist, file), 'utf8')));
 const bundle = parts.join('\n;\n');
 const hash = createHash('sha256').update(bundle).digest('hex').slice(0, 10);
@@ -36,4 +32,5 @@ await Promise.all([...manifest.hero.map(x => x.path), ...Object.values(manifest.
 await writeFile(join(assets, bundleName), bundle);
 await writeFile(join(dist, 'index.html'), html);
 // Keep immutable bundles available for visitors who opened the previous HTML during a deployment.
-console.log(JSON.stringify({ cssInlineBytes: Buffer.byteLength(css), runtime: bundleName, pixel: 'PageView preserved', htmlBytes: Buffer.byteLength(html) }));
+console.log(JSON.stringify({ cssInlineBytes: Buffer.byteLength(css), runtime: bundleName, tracking: 'Deuroi only', htmlBytes: Buffer.byteLength(html) }));
+
