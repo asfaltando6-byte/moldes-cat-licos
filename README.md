@@ -39,7 +39,7 @@ O botão do Kit Básico abre https://pay.wiapy.com/6b0473b110580f1b4d28c607. O b
 
 Na raiz, execute `python3 -m http.server 8080 --directory dist` e abra `http://localhost:8080`.
 
-O rastreamento da página utiliza somente o script assíncrono da Deuroi `https://deuroi.com.br/utm/pxesehb9skz6eem7f8ya4jve.js`. As integrações anteriores de Meta, Clarity e Utmizey foram removidas, inclusive o fallback sem JavaScript e a configuração local da Utmizey. A fonte Montserrat é hospedada localmente, com Arial como alternativa do sistema.
+O rastreamento da página utiliza somente o script assíncrono da Deuroi `https://deuroi.com.br/utm/pxkh9yq5skh2j75hr386awxv.js`. As integrações anteriores de Meta, Clarity e Utmizey foram removidas, inclusive o fallback sem JavaScript e a configuração local da Utmizey. A fonte Montserrat é hospedada localmente, com Arial como alternativa do sistema.
 
 ## Responsividade mobile
 

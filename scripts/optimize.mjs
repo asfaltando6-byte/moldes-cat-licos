@@ -14,7 +14,7 @@ else {
   html = html.replace('<link rel="stylesheet" href="styles.css">', () => cssTag);
 }
 // Deuroi is the only tracking integration. Do not restore legacy pixels.
-const trackingTag = '<script async src="https://deuroi.com.br/utm/pxesehb9skz6eem7f8ya4jve.js"></script>';
+const trackingTag = '<script async src="https://deuroi.com.br/utm/pxkh9yq5skh2j75hr386awxv.js"></script>';
 if (!html.includes(trackingTag)) html = html.replace('</head>', trackingTag + '\n</head>');
 const parts = await Promise.all(['clientes.js', 'app.js', 'notifications.js'].map(file => readFile(join(dist, file), 'utf8')));
 const bundle = parts.join('\n;\n');
