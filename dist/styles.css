@@ -156,3 +156,15 @@ canvas{display:block;width:100%;height:auto}
 .pricing-grid .price strong{font-size:58px}
 .pricing-grid .premium{grid-row:auto}}
 @media(max-width:799px){.duvidas{display:block;max-width:440px}.duvidas p+p{margin-top:12px}.basic.price-card{padding-inline:18px}.basic .recommended{margin-inline:-18px}.pricing-grid .premium{grid-row:1}}
+
+.hero .micro{font-size:1rem;color:var(--green);font-weight:600;margin:14px auto;max-width:570px}
+.prontas{position:relative}
+#pausa{position:absolute;bottom:4px;right:14px;display:grid;place-items:center;padding:0;width:34px;height:34px;background:#fff;border:1px solid #ccc}
+.amostra{width:clamp(306px,83vw,490px);padding:10px;background:white;border-radius:13px;box-shadow:0 2px 10px #45351916;white-space:normal}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+.dupla .sprite,.grafico{aspect-ratio:1;overflow:hidden;border-radius:6px}
+.grafico{border:1px solid #e5dfd1}
+.legenda{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 5px 5px;font-size:15px;line-height:1.4}
+.legenda span{color:#665337;font-size:14px}
+.sem-grade .grafico{display:none}.sem-grade .dupla{display:block;width:50%;margin:auto}
+@media(max-width:560px){.legenda{display:block;text-align:center}.legenda span{display:block;margin-top:3px}}
