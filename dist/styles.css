@@ -123,3 +123,36 @@ canvas{display:block;width:100%;height:auto}
 .hero+.section-intro{padding-top:20px}
 .premium .check-list li,.bonus p,.faq-list p,.hero-benefits li{font-size:16px}
 @media(max-width:540px){.bonus-grid{grid-template-columns:1fr}.hero h1{font-size:30px}.hero h1 br{display:none}.hero h1 em:before{content:" "}}
+
+.sprite,.feito{background-size:204% 204%;background-repeat:no-repeat;background-position:1% 1%}
+.sprite{background-image:url('assets/bastidores.webp')!important}
+.sprite.p4,.sprite.p5,.feito.f4,.feito.f5{background-image:url('assets/francisco.webp')!important}
+.feito{background-image:url('assets/enxoval.webp');width:clamp(245px,27vw,365px);aspect-ratio:1;border-radius:14px;flex:none}
+.p1.sprite,.p5.sprite,.f1.feito{background-position:99% 1%}
+.p2.sprite,.f2.feito,.f4.feito{background-position:1% 99%}
+.p3.sprite,.f3.feito,.f5.feito{background-position:99% 99%}
+.prontas{background:#f0ebe0;overflow:hidden}
+.esteira,.volta,.mostra,.rodape-fotos{display:flex}
+.esteira,.volta{width:max-content}
+.volta{gap:18px;padding-right:18px}
+.esteira{animation:deslizar 38s linear infinite}
+@keyframes deslizar{to{transform:translateX(-50%)}}
+.rodape-fotos{align-items:center;justify-content:center;gap:14px;margin-top:16px;flex-wrap:wrap;text-align:center}
+#pausa{font-size:14px;border:1px solid #78887c;background:transparent;color:var(--green);padding:6px 14px;border-radius:22px}
+.mostra{width:100%;gap:8px;margin:17px auto;aspect-ratio:1320/743;align-items:center}
+.mostra .sprite{border-radius:8px;width:calc(50% - 4px)}
+.basic.price-card{padding:0 26px 24px;overflow:hidden}
+.basic .recommended{background:#e9e1cf;color:var(--green)}
+.basic .plan-heading h3{font-size:32px}
+.basic .button:disabled{cursor:default;background:#eeeae0;color:#45564c;border-color:#bcc6bb}
+.basic .check-list li{margin:9px 0;font-size:16px}
+.duvidas{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:940px;margin:24px auto}
+.duvidas p+p{margin-top:0}
+.duvidas strong{display:block}
+@media(min-width:800px){.offer-section .pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:940px;align-items:stretch}
+.pricing-grid .price-card{display:flex;flex-direction:column}
+.pricing-grid .price{margin-top:auto}
+.pricing-grid .check-list{margin-bottom:22px}
+.pricing-grid .price strong{font-size:58px}
+.pricing-grid .premium{grid-row:auto}}
+@media(max-width:799px){.duvidas{display:block;max-width:440px}.duvidas p+p{margin-top:12px}.basic.price-card{padding-inline:18px}.basic .recommended{margin-inline:-18px}.pricing-grid .premium{grid-row:1}}

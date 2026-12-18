@@ -50,7 +50,7 @@ function paint(el,i,mode){
  el.replaceChildren(c);el.setAttribute('aria-label',names[i]);c.setAttribute('aria-hidden','true')
 }
 document.querySelectorAll('.carousel-run').forEach(run=>{let bw=run.closest('.second-carousel');run.replaceChildren();[0,1,2,3,4,5,6,7].forEach(i=>{let el=document.createElement('div');el.className='page-sprite';el.setAttribute('role','img');run.append(el);paint(el,i,bw?2:1)})});
-document.querySelectorAll('.piece-open .sprite').forEach((el,i)=>paint(el,i,0));
+
 const pieceDialog = document.getElementById('piece-dialog');
 document.querySelectorAll('.piece-open').forEach(button => button.addEventListener('click', () => {
   const index = Number(button.dataset.piece);
@@ -58,7 +58,7 @@ document.querySelectorAll('.piece-open').forEach(button => button.addEventListen
   picture.className = `sprite p${index}`;
   picture.setAttribute('aria-label', names[index]);
   document.getElementById('piece-title').textContent = names[index];
-  paint(picture,index,0);pieceDialog.showModal();
+  pieceDialog.showModal();
 }));
 document.querySelectorAll('dialog').forEach(dialog => {
   dialog.querySelectorAll('.dialog-close, .dialog-dismiss').forEach(button => button.addEventListener('click', () => dialog.close()));
@@ -129,3 +129,12 @@ if ('IntersectionObserver' in window) {
     if (event.filename && event.filename.includes('app.js')) document.documentElement.classList.remove('lazy-media-supported');
   }, { once: true });
 } else deferredMedia.forEach(section => section.classList.add('media-ready'));
+
+const strip = document.querySelector('.esteira');
+const control = document.querySelector('#pausa');
+function setPaused(paused) {
+  strip.style.animationPlayState = paused ? 'paused' : 'running';
+  control.textContent = paused ? 'Reproduzir carrossel' : 'Pausar carrossel';
+}
+setPaused(matchMedia('(prefers-reduced-motion: reduce)').matches);
+control.onclick = () => setPaused(strip.style.animationPlayState !== 'paused');
