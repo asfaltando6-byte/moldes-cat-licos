@@ -168,3 +168,10 @@ canvas{display:block;width:100%;height:auto}
 .legenda span{color:#665337;font-size:14px}
 .sem-grade .grafico{display:none}.sem-grade .dupla{display:block;width:50%;margin:auto}
 @media(max-width:560px){.legenda{display:block;text-align:center}.legenda span{display:block;margin-top:3px}}
+
+#cada-desenho .bonus{padding:0;border:0}
+.detalhe{aspect-ratio:1;overflow:hidden;position:relative;border-radius:12px;margin-bottom:16px;background:#efe6d8}
+.detalhe img{position:absolute;max-width:none;width:204%;height:204%;top:-1%;left:-1%}
+.detalhe-1 img,.detalhe-3 img{left:-103%}
+.detalhe-2 img,.detalhe-3 img{top:-103%}
+@media(max-width:600px){#cada-desenho .bonus{display:block}#cada-desenho .bonus-grid{grid-template-columns:1fr;gap:28px}.detalhe{margin-bottom:12px}}
