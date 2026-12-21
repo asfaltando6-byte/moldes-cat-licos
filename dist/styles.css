@@ -175,3 +175,13 @@ canvas{display:block;width:100%;height:auto}
 .detalhe-1 img,.detalhe-3 img{left:-103%}
 .detalhe-2 img,.detalhe-3 img{top:-103%}
 @media(max-width:600px){#cada-desenho .bonus{display:block}#cada-desenho .bonus-grid{grid-template-columns:1fr;gap:28px}.detalhe{margin-bottom:12px}}
+
+.comunidade{display:flex;align-items:center;justify-content:center;text-align:center;gap:9px;padding:9px 12px;background:#173c31;color:#fffaf0;font-size:0.9375rem;line-height:1.45}
+.comunidade strong,.comunidade svg{color:#ffdf99}
+.comunidade svg{flex:none}
+.lazy-media-supported [data-lazy-media]:not(.media-ready) .feito,.lazy-media-supported [data-lazy-media]:not(.media-ready) .sprite{background-image:none!important}
+@media(max-width:768px){
+.hero .hero-benefits{grid-template-columns:minmax(0,1fr);width:fit-content;max-width:100%;gap:6px;margin:0 auto 18px}
+.hero .hero-benefits li{gap:10px;align-items:center;font-size:1rem;line-height:1.45}
+.comunidade{font-size:.875rem;gap:7px}
+}

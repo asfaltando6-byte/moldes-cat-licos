@@ -38,17 +38,23 @@ function chart(grid,mono){
  }
  return canvas;
 }
-const sources=['bastidores','francisco'].map(file=>{
- const img=new Image();img.src='assets/'+file+'.webp';return img;
-});
+const grids=new Map();
+function loadGrid(i){
+ if(grids.has(i))return grids.get(i);
+ const file=i<4?'bastidores':'francisco';
+ const img=new Image();img.src='assets/'+file+'.webp';
+ const result=img.decode().then(()=>gridFor(img,i));grids.set(i,result);return result;
+}
+const pending=new Map();
 document.querySelectorAll('.carousel-run').forEach(run=>{
  const mono=!!run.closest('.second-carousel');
  names.forEach((name,i)=>{
   const card=document.createElement('article');card.className='amostra';
   card.innerHTML='<div class="dupla"><div class="sprite p'+i+'"></div><div class="grafico"></div></div><div class="legenda"><strong>'+name+'</strong><span>'+(mono?'Gráfico com símbolos':'Gráfico colorido')+'</span></div>';
   run.append(card);
-  const image=sources[i<4?0:1];
-  image.decode().then(()=>card.querySelector('.grafico').append(chart(gridFor(image,i),mono))).catch(()=>card.classList.add('sem-grade'));
+  const section=run.closest('.pages-section');
+  if(!pending.has(section))pending.set(section,[]);
+  pending.get(section).push(()=>loadGrid(i).then(grid=>card.querySelector('.grafico').append(chart(grid,mono))).catch(()=>card.classList.add('sem-grade')));
  });
 });
 const pieceDialog = document.getElementById('piece-dialog');
@@ -115,20 +121,28 @@ function animateCarousels(time) {
 }
 requestAnimationFrame(animateCarousels);
 
+function reveal(section){
+ section.classList.add('media-ready');
+ const jobs=pending.get(section);
+ if(!jobs)return;
+ pending.delete(section);
+ const next=()=>{jobs.shift()();if(jobs.length)requestAnimationFrame(next)};
+ next();
+}
 const deferredMedia = document.querySelectorAll('[data-lazy-media]');
 if ('IntersectionObserver' in window) {
   const mediaObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      entry.target.classList.add('media-ready');
+      reveal(entry.target);
       mediaObserver.unobserve(entry.target);
     }
-  }, { rootMargin: '160px 0px' });
+  }, { rootMargin: '32px 0px' });
   deferredMedia.forEach(section => mediaObserver.observe(section));
   window.addEventListener('error', event => {
     if (event.filename && event.filename.includes('app.js')) document.documentElement.classList.remove('lazy-media-supported');
   }, { once: true });
-} else deferredMedia.forEach(section => section.classList.add('media-ready'));
+} else deferredMedia.forEach(reveal);
 
 const strip = document.querySelector('.esteira');
 const control = document.querySelector('#pausa');
